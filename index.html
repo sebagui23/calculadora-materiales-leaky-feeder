@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Calculadora preliminar de materiales RF para redes leaky feeder."
+  />
+  <title>Calculadora de Materiales RF - Leaky Feeder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Herramienta de estimación preliminar</p>
+      <h1>Calculadora de Materiales RF - Leaky Feeder</h1>
+      <p class="header-copy">
+        Estime cable, amplificadores, splitters, cajas de empalme, fuentes DC,
+        terminaciones y costos de materiales.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">1</span>
+        <div>
+          <h2>Datos generales de la red</h2>
+          <p>Ingrese los parámetros principales del sistema.</p>
+        </div>
+      </div>
+
+      <div class="form-grid form-grid-3">
+        <label class="field">
+          <span>Longitud total aproximada de cable (m)</span>
+          <input id="longitudTotal" type="number" min="1" step="50" value="1000" />
+          <small>Suma aproximada de la troncal y todas las ramas.</small>
+        </label>
+
+        <label class="field">
+          <span>Longitud por rollo de cable (m)</span>
+          <input id="longitudRollo" type="number" min="1" step="50" value="500" />
+        </label>
+
+        <div class="summary-card">
+          <span>Ramas finales generadas</span>
+          <strong id="ramasGeneradasPreview">2</strong>
+          <small>Calculadas según los splitters ingresados.</small>
+        </div>
+
+        <label class="field">
+          <span>Cantidad de bifurcaciones 1x2</span>
+          <input id="cantidadSp2" type="number" min="0" step="1" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Cantidad de bifurcaciones 1x3</span>
+          <input id="cantidadSp3" type="number" min="0" step="1" value="0" />
+        </label>
+
+        <div class="status-box" id="estadoFinales" role="status" aria-live="polite"></div>
+
+        <label class="field">
+          <span>Finales que terminan en antena ANT</span>
+          <input id="cantidadAnt" type="number" min="0" step="1" value="0" />
+        </label>
+
+        <label class="field">
+          <span>Finales que terminan en TER</span>
+          <input id="cantidadTer" type="number" min="0" step="1" value="2" />
+        </label>
+      </div>
+
+      <h3 class="subheading">Criterios de instalación</h3>
+
+      <div class="form-grid form-grid-2">
+        <label class="field">
+          <span>Separación recomendada entre amplificadores (m)</span>
+          <input id="separacionAmp" type="number" min="50" step="50" value="400" />
+          <small>Valor inicial típico: 400 m.</small>
+        </label>
+
+        <label class="field">
+          <span>Máximo de amplificadores por fuente DC</span>
+          <input id="maxAmpFuente" type="number" min="1" step="1" value="14" />
+          <small>Criterio típico: 7 hacia cada lado.</small>
+        </label>
+      </div>
+
+      <div class="action-row">
+        <button id="calcularBtn" class="primary-button" type="button">
+          Calcular materiales
+        </button>
+        <button id="restablecerBtn" class="secondary-button" type="button">
+          Restablecer valores
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="resultadosSection">
+      <div class="section-heading">
+        <span class="section-number">2</span>
+        <div>
+          <h2>Resultados principales</h2>
+          <p>Resumen de cantidades obtenidas con los criterios ingresados.</p>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <span>Cable usado en red</span>
+          <strong id="mCableUsado">0 m</strong>
+        </article>
+        <article class="metric-card">
+          <span>Cable disponible</span>
+          <strong id="mCableDisponible">0 m</strong>
+        </article>
+        <article class="metric-card">
+          <span>Cable sobrante</span>
+          <strong id="mCableSobrante">0 m</strong>
+        </article>
+        <article class="metric-card">
+          <span>Rollos de cable</span>
+          <strong id="mRollos">0</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Amplificadores</span>
+          <strong id="mAmplificadores">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Fuentes / DPC</span>
+          <strong id="mFuentes">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Antenas finales</span>
+          <strong id="mAntenas">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Terminaciones TER</span>
+          <strong id="mTer">0</strong>
+        </article>
+
+        <article class="metric-card">
+          <span>Splitters 1x2</span>
+          <strong id="mSp2">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Splitters 1x3</span>
+          <strong id="mSp3">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Cajas de empalme</span>
+          <strong id="mEmpalmes">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Ramas finales</span>
+          <strong id="mRamas">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">3</span>
+        <div>
+          <h2>Lista preliminar de materiales</h2>
+          <p>
+            Los precios unitarios son opcionales. Si quedan en cero, las columnas
+            de costos no se mostrarán.
+          </p>
+        </div>
+      </div>
+
+      <div id="priceInputs" class="price-grid"></div>
+
+      <div class="table-wrapper">
+        <table id="bomTable">
+          <thead id="bomHead"></thead>
+          <tbody id="bomBody"></tbody>
+        </table>
+      </div>
+
+      <div class="cost-summary hidden" id="costSummary">
+        <span>Costo total estimado</span>
+        <strong id="costoTotal">0.00</strong>
+      </div>
+
+      <div class="action-row">
+        <button id="descargarCsvBtn" class="primary-button" type="button">
+          Descargar lista de materiales en CSV
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <span class="section-number">4</span>
+        <div>
+          <h2>Criterios usados</h2>
+          <p>Supuestos empleados por esta versión de la calculadora.</p>
+        </div>
+      </div>
+
+      <ul class="criteria-list" id="criteriaList"></ul>
+
+      <div class="notice">
+        Esta calculadora entrega una estimación preliminar. El diseño final debe
+        validarse con planos, ruta real de cable, pérdidas RF, distribución DC,
+        documentación del fabricante y mediciones de campo.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Calculadora de Materiales RF · Versión web estática
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
